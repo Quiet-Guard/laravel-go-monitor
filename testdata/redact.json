@@ -1,0 +1,762 @@
+[
+    {
+        "in": "Utilisateur jean.dupont@exemple.fr introuvable",
+        "all": "Utilisateur [redacted:email] introuvable",
+        "credentials": "Utilisateur jean.dupont@exemple.fr introuvable"
+    },
+    {
+        "in": "GET /reset?token=abc&email=jean@exemple.fr",
+        "all": "GET /reset?token=abc&email=[redacted:email]",
+        "credentials": "GET /reset?token=abc&email=jean@exemple.fr"
+    },
+    {
+        "in": "Virement vers FR7630006000011234567890189",
+        "all": "Virement vers [redacted:iban]",
+        "credentials": "Virement vers FR7630006000011234567890189"
+    },
+    {
+        "in": "DE89370400440532013000",
+        "all": "[redacted:iban]",
+        "credentials": "DE89370400440532013000"
+    },
+    {
+        "in": "GB82WEST12345698765432",
+        "all": "[redacted:iban]",
+        "credentials": "GB82WEST12345698765432"
+    },
+    {
+        "in": "Carte 4242424242424242 refusée",
+        "all": "Carte [redacted:card] refusée",
+        "credentials": "Carte 4242424242424242 refusée"
+    },
+    {
+        "in": "Carte 5555 5555 5555 4444",
+        "all": "Carte [redacted:card]",
+        "credentials": "Carte 5555 5555 5555 4444"
+    },
+    {
+        "in": "4111-1111-1111-1111",
+        "all": "[redacted:card]",
+        "credentials": "4111-1111-1111-1111"
+    },
+    {
+        "in": "Appeler le 06 12 34 56 78",
+        "all": "Appeler le [redacted:phone]",
+        "credentials": "Appeler le 06 12 34 56 78"
+    },
+    {
+        "in": "Appeler le +33 6 12 34 56 78",
+        "all": "Appeler le [redacted:phone]",
+        "credentials": "Appeler le +33 6 12 34 56 78"
+    },
+    {
+        "in": "Assuré 180127511600128",
+        "all": "Assuré [redacted:nir]",
+        "credentials": "Assuré 180127511600128"
+    },
+    {
+        "in": "jean@x.fr a payé avec 4242424242424242",
+        "all": "[redacted:email] a payé avec [redacted:card]",
+        "credentials": "jean@x.fr a payé avec 4242424242424242"
+    },
+    {
+        "in": "Commande 1234567890123456 introuvable",
+        "all": "Commande 1234567890123456 introuvable",
+        "credentials": "Commande 1234567890123456 introuvable"
+    },
+    {
+        "in": "/var/www/app/Services/Billing.php:4242",
+        "all": "/var/www/app/Services/Billing.php:4242",
+        "credentials": "/var/www/app/Services/Billing.php:4242"
+    },
+    {
+        "in": "Duplicate entry for key 12345678901234",
+        "all": "Duplicate entry for key 12345678901234",
+        "credentials": "Duplicate entry for key 12345678901234"
+    },
+    {
+        "in": "Timestamp 1755792000",
+        "all": "Timestamp 1755792000",
+        "credentials": "Timestamp 1755792000"
+    },
+    {
+        "in": "Version 8.4.12 build 20260821",
+        "all": "Version 8.4.12 build 20260821",
+        "credentials": "Version 8.4.12 build 20260821"
+    },
+    {
+        "in": "Référence XX1234567890123456789",
+        "all": "Référence XX1234567890123456789",
+        "credentials": "Référence XX1234567890123456789"
+    },
+    {
+        "in": "Assuré 180127511600199",
+        "all": "Assuré 180127511600199",
+        "credentials": "Assuré 180127511600199"
+    },
+    {
+        "in": "",
+        "all": "",
+        "credentials": ""
+    },
+    {
+        "in": "redis://default:S3cretPw@redis:6379/0",
+        "all": "redis://default:[redacted:password]@redis:6379/0",
+        "credentials": "redis://default:[redacted:password]@redis:6379/0"
+    },
+    {
+        "in": "https://hooks.slack.com/services/T00000000/B00000000/{24}",
+        "all": "https://hooks.slack.com/services/[redacted:slack]",
+        "credentials": "https://hooks.slack.com/services/[redacted:slack]"
+    },
+    {
+        "in": "Stripe refused sk_live_{24}",
+        "all": "Stripe refused [redacted:stripe]",
+        "credentials": "Stripe refused [redacted:stripe]"
+    },
+    {
+        "in": "sk_test_{24}",
+        "all": "[redacted:stripe]",
+        "credentials": "[redacted:stripe]"
+    },
+    {
+        "in": "rk_live_{24}",
+        "all": "[redacted:stripe]",
+        "credentials": "[redacted:stripe]"
+    },
+    {
+        "in": "whsec_abcdefghijklmnopqrstuvwxyz0123",
+        "all": "[redacted:stripe]",
+        "credentials": "[redacted:stripe]"
+    },
+    {
+        "in": "AKIAIOSFODNN7EXAMPLE",
+        "all": "[redacted:aws]",
+        "credentials": "[redacted:aws]"
+    },
+    {
+        "in": "ASIAIOSFODNN7EXAMPLE",
+        "all": "[redacted:aws]",
+        "credentials": "[redacted:aws]"
+    },
+    {
+        "in": "ghp_16C7e42F292c6912E7710c838347Ae178B4a",
+        "all": "[redacted:github]",
+        "credentials": "[redacted:github]"
+    },
+    {
+        "in": "gho_16C7e42F292c6912E7710c838347Ae178B4a",
+        "all": "[redacted:github]",
+        "credentials": "[redacted:github]"
+    },
+    {
+        "in": "github_pat_11ABCDEFG0123456789_abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",
+        "all": "[redacted:github]",
+        "credentials": "[redacted:github]"
+    },
+    {
+        "in": "glpat-abcdefghijklmnopqrst",
+        "all": "[redacted:gitlab]",
+        "credentials": "[redacted:gitlab]"
+    },
+    {
+        "in": "xoxb-1234567890-abcdefghij",
+        "all": "[redacted:slack]",
+        "credentials": "[redacted:slack]"
+    },
+    {
+        "in": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.abc-def_ghi",
+        "all": "Bearer [redacted:jwt]",
+        "credentials": "Bearer [redacted:jwt]"
+    },
+    {
+        "in": "eyJhbGciOiJub25lIn0.eyJzdWIiOiIxIn0.",
+        "all": "[redacted:jwt]",
+        "credentials": "[redacted:jwt]"
+    },
+    {
+        "in": "APP_KEY=base64:MFz4Gm8dKkqfU4m3xW2m8Xq3Z1nD9yQvC7hJ2tR5sL0=",
+        "all": "APP_KEY=[redacted:app_key]",
+        "credentials": "APP_KEY=[redacted:app_key]"
+    },
+    {
+        "in": "key lm_a1B2a1B2a1B2a1B2a1B2a1B2a1B2a1B2a1B2a1B2 refused",
+        "all": "key [redacted:project_key] refused",
+        "credentials": "key [redacted:project_key] refused"
+    },
+    {
+        "in": "before\n-----BEGIN RSA PRIVATE KEY-----\nMIIE\nabc\n-----END RSA PRIVATE KEY-----\nafter",
+        "all": "before\n[redacted:private_key]\nafter",
+        "credentials": "before\n[redacted:private_key]\nafter"
+    },
+    {
+        "in": "-----BEGIN PGP PRIVATE KEY BLOCK-----\nlQdGBF\n-----END PGP PRIVATE KEY BLOCK-----",
+        "all": "[redacted:private_key]",
+        "credentials": "[redacted:private_key]"
+    },
+    {
+        "in": "-----BEGIN PRIVATE KEY-----\nMIIE truncated",
+        "all": "[redacted:private_key]",
+        "credentials": "[redacted:private_key]"
+    },
+    {
+        "in": "ghp_0612345678abcdefghijklmnopqrstuvwxyz1234",
+        "all": "[redacted:github]",
+        "credentials": "[redacted:github]"
+    },
+    {
+        "in": "Connection to redis://u:hunter2@cache.internal:6379 failed",
+        "all": "Connection to redis://u:[redacted:password]@cache.internal:6379 failed",
+        "credentials": "Connection to redis://u:[redacted:password]@cache.internal:6379 failed"
+    },
+    {
+        "in": "redis://:hunter2@cache:6379/0",
+        "all": "redis://:[redacted:password]@cache:6379/0",
+        "credentials": "redis://:[redacted:password]@cache:6379/0"
+    },
+    {
+        "in": "https://deploy:hunter2@hooks.test/notify?id=1",
+        "all": "https://deploy:[redacted:password]@hooks.test/notify?id=1",
+        "credentials": "https://deploy:[redacted:password]@hooks.test/notify?id=1"
+    },
+    {
+        "in": "mysql://root:secret@db/app then amqp://guest:guest@rabbit/vhost",
+        "all": "mysql://root:[redacted:password]@db/app then amqp://guest:[redacted:password]@rabbit/vhost",
+        "credentials": "mysql://root:[redacted:password]@db/app then amqp://guest:[redacted:password]@rabbit/vhost"
+    },
+    {
+        "in": "https://user:ghp_abcdefghijklmnopqrstuvwxyz@github.com/x",
+        "all": "https://user:[redacted:github]@github.com/x",
+        "credentials": "https://user:[redacted:github]@github.com/x"
+    },
+    {
+        "in": "https://ghp_abcdefghijklmnopqrstuvwxyz:x-oauth-basic@github.com/x",
+        "all": "https://[redacted:github]:[redacted:password]@github.com/x",
+        "credentials": "https://[redacted:github]:[redacted:password]@github.com/x"
+    },
+    {
+        "in": "https://deploy:%5Bscrubbed%5D@hooks.test/notify",
+        "all": "https://deploy:[redacted:password]@hooks.test/notify",
+        "credentials": "https://deploy:[redacted:password]@hooks.test/notify"
+    },
+    {
+        "in": "https://x.test/path?a=b:c@d.fr",
+        "all": "https://x.test/path?a=b:[redacted:email]",
+        "credentials": "https://x.test/path?a=b:c@d.fr"
+    },
+    {
+        "in": "{\"connection\":\"redis:\\/\\/default:S3cretPw@redis:6379\\/0\"}",
+        "all": "{\"connection\":\"redis:\\/\\/default:[redacted:password]@redis:6379\\/0\"}",
+        "credentials": "{\"connection\":\"redis:\\/\\/default:[redacted:password]@redis:6379\\/0\"}"
+    },
+    {
+        "in": "MAILER_DSN=smtp://postmaster@mg.example.com:Sup3rS3cret@smtp.mailgun.org:587",
+        "all": "MAILER_DSN=smtp://[redacted:email]:[redacted:password]@smtp.mailgun.org:587",
+        "credentials": "MAILER_DSN=smtp://postmaster@mg.example.com:[redacted:password]@smtp.mailgun.org:587"
+    },
+    {
+        "in": "mysql://root:p@ssw0rd@db.internal/app",
+        "all": "mysql://root:[redacted:password]@db.internal/app",
+        "credentials": "mysql://root:[redacted:password]@db.internal/app"
+    },
+    {
+        "in": "redis://:aB3/xYz9+Qw==@cache:6379",
+        "all": "redis://:[redacted:password]@cache:6379",
+        "credentials": "redis://:[redacted:password]@cache:6379"
+    },
+    {
+        "in": "redis://:abc#def@cache:6379",
+        "all": "redis://:[redacted:password]@cache:6379",
+        "credentials": "redis://:[redacted:password]@cache:6379"
+    },
+    {
+        "in": "https://user:pass@host/path?x=a@b",
+        "all": "https://user:[redacted:password]@host/path?x=a@b",
+        "credentials": "https://user:[redacted:password]@host/path?x=a@b"
+    },
+    {
+        "in": "{\"APP_KEY\":\"base64:\\/\\/77\\/\\/77\\/\\/77\\/\\/77\\/\\/77\\/\\/77\\/\\/77\\/\\/77\\/\\/77\\/\\/77\\/\\/4=\"}",
+        "all": "{\"APP_KEY\":\"[redacted:app_key]\"}",
+        "credentials": "{\"APP_KEY\":\"[redacted:app_key]\"}"
+    },
+    {
+        "in": "https://deploy@hooks.test/notify",
+        "all": "https://[redacted:email]/notify",
+        "credentials": "https://deploy@hooks.test/notify"
+    },
+    {
+        "in": "https://deploy:@hooks.test/notify",
+        "all": "https://deploy:@hooks.test/notify",
+        "credentials": "https://deploy:@hooks.test/notify"
+    },
+    {
+        "in": "https://x.test/users/@alex",
+        "all": "https://x.test/users/@alex",
+        "credentials": "https://x.test/users/@alex"
+    },
+    {
+        "in": "user:pass@host",
+        "all": "user:pass@host",
+        "credentials": "user:pass@host"
+    },
+    {
+        "in": "https://x.test:8080/users/a@b.fr",
+        "all": "https://x.test:8080/users/[redacted:email]",
+        "credentials": "https://x.test:8080/users/a@b.fr"
+    },
+    {
+        "in": "https://x.test/path?a=b:c@d.fr",
+        "all": "https://x.test/path?a=b:[redacted:email]",
+        "credentials": "https://x.test/path?a=b:c@d.fr"
+    },
+    {
+        "in": "glrt-abcdefghijklmnopqrstuv",
+        "all": "[redacted:gitlab]",
+        "credentials": "[redacted:gitlab]"
+    },
+    {
+        "in": "gldt-abcdefghijklmnopqrstuv",
+        "all": "[redacted:gitlab]",
+        "credentials": "[redacted:gitlab]"
+    },
+    {
+        "in": "gloas-abcdefghijklmnopqrstuvwxyz0123456789",
+        "all": "[redacted:gitlab]",
+        "credentials": "[redacted:gitlab]"
+    },
+    {
+        "in": "xapp-1-A0123456789-0123456789012-abcdef0123456789abcdef",
+        "all": "[redacted:slack]",
+        "credentials": "[redacted:slack]"
+    },
+    {
+        "in": "posting to https://hooks.slack.com/services/T00000000/B00000000/{24} failed",
+        "all": "posting to https://hooks.slack.com/services/[redacted:slack] failed",
+        "credentials": "posting to https://hooks.slack.com/services/[redacted:slack] failed"
+    },
+    {
+        "in": "{\"url\":\"https:\\/\\/hooks.slack.com\\/services\\/T00000000\\/B00000000\\/{24}\"}",
+        "all": "{\"url\":\"https:\\/\\/hooks.slack.com\\/services\\/[redacted:slack]\"}",
+        "credentials": "{\"url\":\"https:\\/\\/hooks.slack.com\\/services\\/[redacted:slack]\"}"
+    },
+    {
+        "in": "AKIAIOSFODNN7EXAMPLE wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+        "all": "[redacted:aws] [redacted:aws_secret]",
+        "credentials": "[redacted:aws] [redacted:aws_secret]"
+    },
+    {
+        "in": "AWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+        "all": "AWS_SECRET_ACCESS_KEY=[redacted:aws_secret]",
+        "credentials": "AWS_SECRET_ACCESS_KEY=[redacted:aws_secret]"
+    },
+    {
+        "in": "'aws_secret_access_key' => 'wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY',",
+        "all": "'aws_secret_access_key' => '[redacted:aws_secret]',",
+        "credentials": "'aws_secret_access_key' => '[redacted:aws_secret]',"
+    },
+    {
+        "in": "hash wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY alone",
+        "all": "hash wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY alone",
+        "credentials": "hash wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY alone"
+    },
+    {
+        "in": "App\\Http\\Controllers\\HomeController@index",
+        "all": "App\\Http\\Controllers\\HomeController@index",
+        "credentials": "App\\Http\\Controllers\\HomeController@index"
+    },
+    {
+        "in": "commit 3f2a9c1e7b4d5a6f8c0e1d2b3a4c5d6e7f8a9b0c",
+        "all": "commit 3f2a9c1e7b4d5a6f8c0e1d2b3a4c5d6e7f8a9b0c",
+        "credentials": "commit 3f2a9c1e7b4d5a6f8c0e1d2b3a4c5d6e7f8a9b0c"
+    },
+    {
+        "in": "id 550e8400-e29b-41d4-a716-446655440000",
+        "all": "id 550e8400-e29b-41d4-a716-446655440000",
+        "credentials": "id 550e8400-e29b-41d4-a716-446655440000"
+    },
+    {
+        "in": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "all": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "credentials": "01ARZ3NDEKTSV4RRFFQ69G5FAV"
+    },
+    {
+        "in": "Stripe is great, github_pat is short, eyJ. no, xoxb-1 and glpat-x",
+        "all": "Stripe is great, github_pat is short, eyJ. no, xoxb-1 and glpat-x",
+        "credentials": "Stripe is great, github_pat is short, eyJ. no, xoxb-1 and glpat-x"
+    },
+    {
+        "in": "AKIA1234567890ABCDEFG",
+        "all": "AKIA1234567890ABCDEFG",
+        "credentials": "AKIA1234567890ABCDEFG"
+    },
+    {
+        "in": "akiaiosfodnn7example",
+        "all": "akiaiosfodnn7example",
+        "credentials": "akiaiosfodnn7example"
+    },
+    {
+        "in": "base64:short=",
+        "all": "base64:short=",
+        "credentials": "base64:short="
+    },
+    {
+        "in": "base64:MFz4Gm8dKkqfU4m3xW2m8Xq3Z1nD9yQvC7hJ2tR5sL0x",
+        "all": "base64:MFz4Gm8dKkqfU4m3xW2m8Xq3Z1nD9yQvC7hJ2tR5sL0x",
+        "credentials": "base64:MFz4Gm8dKkqfU4m3xW2m8Xq3Z1nD9yQvC7hJ2tR5sL0x"
+    },
+    {
+        "in": "lm_abc123",
+        "all": "lm_abc123",
+        "credentials": "lm_abc123"
+    },
+    {
+        "in": "film_a1B2a1B2a1B2a1B2a1B2a1B2a1B2a1B2a1B2a1B2",
+        "all": "film_a1B2a1B2a1B2a1B2a1B2a1B2a1B2a1B2a1B2a1B2",
+        "credentials": "film_a1B2a1B2a1B2a1B2a1B2a1B2a1B2a1B2a1B2a1B2"
+    },
+    {
+        "in": "pk_live_{24}",
+        "all": "pk_live_{24}",
+        "credentials": "pk_live_{24}"
+    },
+    {
+        "in": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0",
+        "all": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0",
+        "credentials": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0"
+    },
+    {
+        "in": "eyJ_____.eyJzdWIiOiIxIn0.sig",
+        "all": "eyJ_____.eyJzdWIiOiIxIn0.sig",
+        "credentials": "eyJ_____.eyJzdWIiOiIxIn0.sig"
+    },
+    {
+        "in": "user:pass@host",
+        "all": "user:pass@host",
+        "credentials": "user:pass@host"
+    },
+    {
+        "in": "/var/www/app/Services/Billing.php:4242",
+        "all": "/var/www/app/Services/Billing.php:4242",
+        "credentials": "/var/www/app/Services/Billing.php:4242"
+    },
+    {
+        "in": "https://shop.test/search?email=jeanne.martin%40example.fr&page=2",
+        "all": "https://shop.test/search?email=[redacted:email]&page=2",
+        "credentials": "https://shop.test/search?email=jeanne.martin%40example.fr&page=2"
+    },
+    {
+        "in": "https://shop.test/search?phone=06%2012%2034%2056%2078",
+        "all": "https://shop.test/search?phone=[redacted:phone]",
+        "credentials": "https://shop.test/search?phone=06%2012%2034%2056%2078"
+    },
+    {
+        "in": "https://shop.test/search?phone=%2B33%206%2012%2034%2056%2078",
+        "all": "https://shop.test/search?phone=[redacted:phone]",
+        "credentials": "https://shop.test/search?phone=%2B33%206%2012%2034%2056%2078"
+    },
+    {
+        "in": "https://shop.test/pay?iban=FR76%203000%206000%200112%203456%207890%20189",
+        "all": "https://shop.test/pay?iban=[redacted:iban]",
+        "credentials": "https://shop.test/pay?iban=FR76%203000%206000%200112%203456%207890%20189"
+    },
+    {
+        "in": "https://shop.test/pay?card=4111%201111%201111%201111",
+        "all": "https://shop.test/pay?card=[redacted:card]",
+        "credentials": "https://shop.test/pay?card=4111%201111%201111%201111"
+    },
+    {
+        "in": "https://shop.test/users/jeanne.martin%40example.fr/edit",
+        "all": "https://shop.test/users/[redacted:email]/edit",
+        "credentials": "https://shop.test/users/jeanne.martin%40example.fr/edit"
+    },
+    {
+        "in": "?to=a%40x.fr%20et%20b%40y.fr",
+        "all": "?to=[redacted:email]%20et%20[redacted:email]",
+        "credentials": "?to=a%40x.fr%20et%20b%40y.fr"
+    },
+    {
+        "in": "Envoi refusé (jeanne%40example.fr), on réessaie",
+        "all": "Envoi refusé ([redacted:email]), on réessaie",
+        "credentials": "Envoi refusé (jeanne%40example.fr), on réessaie"
+    },
+    {
+        "in": "?email=jeanne+tag%40example.fr",
+        "all": "?email=[redacted:email]",
+        "credentials": "?email=jeanne+tag%40example.fr"
+    },
+    {
+        "in": "?next=redis%3A%2F%2Fu%3A%5Brxx%40cache",
+        "all": "?next=redis%3A%2F%2Fu%3A[redacted:password]%40cache",
+        "credentials": "?next=redis%3A%2F%2Fu%3A[redacted:password]%40cache"
+    },
+    {
+        "in": "?to=a%40x.fr,b%40y.fr",
+        "all": "?to=[redacted:email],[redacted:email]",
+        "credentials": "?to=a%40x.fr,b%40y.fr"
+    },
+    {
+        "in": "?e=jeanne%40example%2efr",
+        "all": "?e=[redacted:email]",
+        "credentials": "?e=jeanne%40example%2efr"
+    },
+    {
+        "in": "https://shop.test/login?next=https%3A%2F%2Fshop.test%2Fu%3Femail%3Djeanne.martin%2540example.fr%26phone%3D06%252012%252034%252056%252078",
+        "all": "https://shop.test/login?next=https%3A%2F%2Fshop.test%2Fu%3Femail%3D[redacted:email]%26phone%3D[redacted:phone]",
+        "credentials": "https://shop.test/login?next=https%3A%2F%2Fshop.test%2Fu%3Femail%3Djeanne.martin%2540example.fr%26phone%3D06%252012%252034%252056%252078"
+    },
+    {
+        "in": "?n=redis%3A%2F%2Fu%3Apw%40h&e=a%40b.fr",
+        "all": "?n=redis%3A%2F%2Fu%3A[redacted:password]%40h&e=[redacted:email]",
+        "credentials": "?n=redis%3A%2F%2Fu%3A[redacted:password]%40h&e=a%40b.fr"
+    },
+    {
+        "in": "?next=https%3A%2F%2Fapi.test%2Fcb%3Ftoken%3Dghp_Ab0612345678cdefghijABCDEFGHIJ0123",
+        "all": "?next=https%3A%2F%2Fapi.test%2Fcb%3Ftoken%3D[redacted:github]",
+        "credentials": "?next=https%3A%2F%2Fapi.test%2Fcb%3Ftoken%3D[redacted:github]"
+    },
+    {
+        "in": "?email=jeanne%252540example.fr",
+        "all": "?email=[redacted:email]",
+        "credentials": "?email=jeanne%252540example.fr"
+    },
+    {
+        "in": "https://shop.test/s?b=1&email=a%40x.fr&a=caf%C3%A9&c=%7E",
+        "all": "https://shop.test/s?b=1&email=[redacted:email]&a=caf%C3%A9&c=%7E",
+        "credentials": "https://shop.test/s?b=1&email=a%40x.fr&a=caf%C3%A9&c=%7E"
+    },
+    {
+        "in": "?next=redis%3A%2F%2Fapp%3Ahunter2secret%40cache.internal%3A6379",
+        "all": "?next=redis%3A%2F%2Fapp%3A[redacted:password]%40cache.internal%3A6379",
+        "credentials": "?next=redis%3A%2F%2Fapp%3A[redacted:password]%40cache.internal%3A6379"
+    },
+    {
+        "in": "?key=base64%3AAb3%2FAb3%2FAb3%2FAb3%2FAb3%2FAb3%2FAb3%2FAb3%2FAb3%2FAb3%2FAb3%3D",
+        "all": "?key=[redacted:app_key]",
+        "credentials": "?key=[redacted:app_key]"
+    },
+    {
+        "in": "?hook=https%3A%2F%2Fhooks.slack.com%2Fservices%2FT0001%2FB0002%2Fabcdefghijklmnopqrstuvwx",
+        "all": "?hook=https%3A%2F%2Fhooks.slack.com%2Fservices%2F[redacted:slack]",
+        "credentials": "?hook=https%3A%2F%2Fhooks.slack.com%2Fservices%2F[redacted:slack]"
+    },
+    {
+        "in": "?pem=-----BEGIN%20PRIVATE%20KEY-----%0AMIIEvQ%0A-----END%20PRIVATE%20KEY-----&x=1",
+        "all": "?pem=[redacted:private_key]&x=1",
+        "credentials": "?pem=[redacted:private_key]&x=1"
+    },
+    {
+        "in": "?next=https%3A%2F%2Fapi.test%2Fcb%3Ftoken%3Dghp_Ab0612345678cdefghijABCDEFGHIJ0123",
+        "all": "?next=https%3A%2F%2Fapi.test%2Fcb%3Ftoken%3D[redacted:github]",
+        "credentials": "?next=https%3A%2F%2Fapi.test%2Fcb%3Ftoken%3D[redacted:github]"
+    },
+    {
+        "in": "?c=AKIAABCDEFGHIJKLMNOP%3Aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "all": "?c=[redacted:aws]%3A[redacted:aws_secret]",
+        "credentials": "?c=[redacted:aws]%3A[redacted:aws_secret]"
+    },
+    {
+        "in": "?n=redis%3a%2f%2fu%3asecretpw%40h",
+        "all": "?n=redis%3a%2f%2fu%3a[redacted:password]%40h",
+        "credentials": "?n=redis%3a%2f%2fu%3a[redacted:password]%40h"
+    },
+    {
+        "in": "?d=redis://u:pw@h&n=mysql://r:pw2@db&e=a@b.fr",
+        "all": "?d=redis://u:[redacted:password]@b.fr",
+        "credentials": "?d=redis://u:[redacted:password]@b.fr"
+    },
+    {
+        "in": "?d=redis%3A%2F%2Fu%3Apw%40h&n=mysql%3A%2F%2Fr%3Apw2%40db&e=a%40b.fr",
+        "all": "?d=redis%3A%2F%2Fu%3A[redacted:password]%40h&n=mysql%3A%2F%2Fr%3A[redacted:password]%40db&e=[redacted:email]",
+        "credentials": "?d=redis%3A%2F%2Fu%3A[redacted:password]%40h&n=mysql%3A%2F%2Fr%3A[redacted:password]%40db&e=a%40b.fr"
+    },
+    {
+        "in": "Connection to redis://default:Xy@9&k=Q7rT2@cache.internal:6379 failed",
+        "all": "Connection to redis://default:[redacted:password]@cache.internal:6379 failed",
+        "credentials": "Connection to redis://default:[redacted:password]@cache.internal:6379 failed"
+    },
+    {
+        "in": "Connection to redis://default:Xy@9&k=Q7rT2@cache.internal:6379%20failed",
+        "all": "Connection to redis://default:[redacted:password]@cache.internal:6379%20failed",
+        "credentials": "Connection to redis://default:[redacted:password]@cache.internal:6379%20failed"
+    },
+    {
+        "in": "?next=%3Dredis://u:Xy@9&k=Q7rT2@cache.internal",
+        "all": "?next=%3Dredis://u:[redacted:password]@cache.internal",
+        "credentials": "?next=%3Dredis://u:[redacted:password]@cache.internal"
+    },
+    {
+        "in": "Connection to redis://default:Xy@9&k=Q7rT2@cache.internal:6379~x",
+        "all": "Connection to redis://default:[redacted:password]@cache.internal:6379~x",
+        "credentials": "Connection to redis://default:[redacted:password]@cache.internal:6379~x"
+    },
+    {
+        "in": "REDIS_URLS=redis://default:sk_live_51HxAbCdEfGhIjKlMn@a:6379,redis://default:pw2secret@b:6379",
+        "all": "REDIS_URLS=redis://default:[redacted:stripe]@a:6379,redis://default:[redacted:password]@b:6379",
+        "credentials": "REDIS_URLS=redis://default:[redacted:stripe]@a:6379,redis://default:[redacted:password]@b:6379"
+    },
+    {
+        "in": "urls=https://x-access-token:ghs_0123456789abcdefghijABCDEFGHIJ0123@github.com/o/a.git;https://u:pw2secret@git.example.com/b.git",
+        "all": "urls=https://x-access-token:[redacted:github]@github.com/o/a.git;https://u:[redacted:password]@git.example.com/b.git",
+        "credentials": "urls=https://x-access-token:[redacted:github]@github.com/o/a.git;https://u:[redacted:password]@git.example.com/b.git"
+    },
+    {
+        "in": "REDIS_URLS=redis://default:sk_live_51HxAbCdEfGhIjKlMn@a:6379,redis%3A%2F%2Fdefault%3Apw2secret%40b%3A6379",
+        "all": "REDIS_URLS=redis://default:[redacted:stripe]@a:6379,redis%3A%2F%2Fdefault%3A[redacted:password]%40b%3A6379",
+        "credentials": "REDIS_URLS=redis://default:[redacted:stripe]@a:6379,redis%3A%2F%2Fdefault%3A[redacted:password]%40b%3A6379"
+    },
+    {
+        "in": "?dsn=redis%3A%2F%2Fdefault%3AXy%409%26k%3DQ7rT2%40cache.internal%3A6379",
+        "all": "?dsn=redis%3A%2F%2Fdefault%3A[redacted:password]%40cache.internal%3A6379",
+        "credentials": "?dsn=redis%3A%2F%2Fdefault%3A[redacted:password]%40cache.internal%3A6379"
+    },
+    {
+        "in": "mysql://app:s3cr@t&pw=Zz81!q@db.internal/app",
+        "all": "mysql://app:[redacted:password]@db.internal/app",
+        "credentials": "mysql://app:[redacted:password]@db.internal/app"
+    },
+    {
+        "in": "amqp://guest:a@b&c=dEfG#@rabbit:5672",
+        "all": "amqp://guest:[redacted:password]@rabbit:5672",
+        "credentials": "amqp://guest:[redacted:password]@rabbit:5672"
+    },
+    {
+        "in": "Connection refused (redis://u:Hunter2pw@cache.internal:6379), retry; <redis://u:Hunter2pw@cache.internal>, url: `redis://u:Hunter2pw@cache.internal`, end redis://u:Hunter2pw@cache.internal:6379.",
+        "all": "Connection refused (redis://u:[redacted:password]@cache.internal:6379), retry; <redis://u:[redacted:password]@cache.internal>, url: `redis://u:[redacted:password]@cache.internal`, end redis://u:[redacted:password]@cache.internal:6379.",
+        "credentials": "Connection refused (redis://u:[redacted:password]@cache.internal:6379), retry; <redis://u:[redacted:password]@cache.internal>, url: `redis://u:[redacted:password]@cache.internal`, end redis://u:[redacted:password]@cache.internal:6379."
+    },
+    {
+        "in": "Could not connect to redis://u:Hunter2pw@cache.internal, retrying; dsn=redis://u:Hunter2pw@cache.internal;timeout=5",
+        "all": "Could not connect to redis://u:[redacted:password]@cache.internal, retrying; dsn=redis://u:[redacted:password]@cache.internal;timeout=5",
+        "credentials": "Could not connect to redis://u:[redacted:password]@cache.internal, retrying; dsn=redis://u:[redacted:password]@cache.internal;timeout=5"
+    },
+    {
+        "in": "redis://u:pa&b=c@cache.internal failed",
+        "all": "redis://u:[redacted:password]@cache.internal failed",
+        "credentials": "redis://u:[redacted:password]@cache.internal failed"
+    },
+    {
+        "in": "redis://u:pa&ss@cache.internal failed",
+        "all": "redis://u:[redacted:password]@cache.internal failed",
+        "credentials": "redis://u:[redacted:password]@cache.internal failed"
+    },
+    {
+        "in": "redis://u:p%40ss@cache.internal:6379 failed",
+        "all": "redis://u:[redacted:password]@cache.internal:6379 failed",
+        "credentials": "redis://u:[redacted:password]@cache.internal:6379 failed"
+    },
+    {
+        "in": "?email=jeanne.martin%40example.fr&phone=06%2012%2034%2056%2078",
+        "all": "?email=[redacted:email]&phone=[redacted:phone]",
+        "credentials": "?email=jeanne.martin%40example.fr&phone=06%2012%2034%2056%2078"
+    },
+    {
+        "in": "https://shop.test/search?q=caf%C3%A9%20cr%C3%A8me&page=2&sort=-created_at",
+        "all": "https://shop.test/search?q=caf%C3%A9%20cr%C3%A8me&page=2&sort=-created_at",
+        "credentials": "https://shop.test/search?q=caf%C3%A9%20cr%C3%A8me&page=2&sort=-created_at"
+    },
+    {
+        "in": "https://shop.test/search?q=jeanne+martin&city=Perpignan",
+        "all": "https://shop.test/search?q=jeanne+martin&city=Perpignan",
+        "credentials": "https://shop.test/search?q=jeanne+martin&city=Perpignan"
+    },
+    {
+        "in": "https://shop.test/orders?ref=CMD%2D2026%2D0612345678901",
+        "all": "https://shop.test/orders?ref=CMD%2D2026%2D0612345678901",
+        "credentials": "https://shop.test/orders?ref=CMD%2D2026%2D0612345678901"
+    },
+    {
+        "in": "https://shop.test/a%2fb%3fc",
+        "all": "https://shop.test/a%2fb%3fc",
+        "credentials": "https://shop.test/a%2fb%3fc"
+    },
+    {
+        "in": "100% sûr, 50%off, %ZZ et %4",
+        "all": "100% sûr, 50%off, %ZZ et %4",
+        "credentials": "100% sûr, 50%off, %ZZ et %4"
+    },
+    {
+        "in": "?email=[redacted:email]&phone=[redacted:phone]",
+        "all": "?email=[redacted:email]&phone=[redacted:phone]",
+        "credentials": "?email=[redacted:email]&phone=[redacted:phone]"
+    },
+    {
+        "in": "?email=%5Bredacted%3Aemail%5D&token=%5Bscrubbed%5D",
+        "all": "?email=%5Bredacted%3Aemail%5D&token=%5Bscrubbed%5D",
+        "credentials": "?email=%5Bredacted%3Aemail%5D&token=%5Bscrubbed%5D"
+    },
+    {
+        "in": "?email=jeanne%25252540example.fr",
+        "all": "?email=jeanne%25252540example.fr",
+        "credentials": "?email=jeanne%25252540example.fr"
+    },
+    {
+        "in": "card 4111 1111 1111 1111 12/27 cvc 123",
+        "all": "card [redacted:card] 12/27 cvc 123",
+        "credentials": "card 4111 1111 1111 1111 12/27 cvc 123"
+    },
+    {
+        "in": "payment 4111-1111-1111-1111-1234 refused",
+        "all": "payment [redacted:card]-1234 refused",
+        "credentials": "payment 4111-1111-1111-1111-1234 refused"
+    },
+    {
+        "in": "06 12 34 56 78 4111 1111 1111 1111",
+        "all": "[redacted:phone] [redacted:card]",
+        "credentials": "06 12 34 56 78 4111 1111 1111 1111"
+    },
+    {
+        "in": "@06 12 34 56 78-4111%25201111%25201111%25201111",
+        "all": "@[redacted:phone]-[redacted:card]",
+        "credentials": "@06 12 34 56 78-4111%25201111%25201111%25201111"
+    },
+    {
+        "in": "amex 3782 822463 10005 ok",
+        "all": "amex [redacted:card] ok",
+        "credentials": "amex 3782 822463 10005 ok"
+    },
+    {
+        "in": "refs 12 34 56 78 90 12 34 56 78 91",
+        "all": "refs 12 34 56 78 90 12 34 56 78 91",
+        "credentials": "refs 12 34 56 78 90 12 34 56 78 91"
+    },
+    {
+        "in": "https://vault.s3.fr-par.scw.cloud/backups/1/u.enc?partNumber=3&uploadId=abc&X-Amz-Credential=SCWXXX%2F20261101%2Ffr-par%2Fs3%2Faws4_request&X-Amz-Signature=0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+        "all": "https://vault.s3.fr-par.scw.cloud/backups/1/u.enc?partNumber=3&uploadId=abc&X-Amz-Credential=SCWXXX%2F20261101%2Ffr-par%2Fs3%2Faws4_request&X-Amz-Signature=[redacted:aws_presigned]",
+        "credentials": "https://vault.s3.fr-par.scw.cloud/backups/1/u.enc?partNumber=3&uploadId=abc&X-Amz-Credential=SCWXXX%2F20261101%2Ffr-par%2Fs3%2Faws4_request&X-Amz-Signature=[redacted:aws_presigned]"
+    },
+    {
+        "in": "{\"message\":\"PUT https:\\/\\/b.s3.fr-par.scw.cloud\\/k?partNumber=1&X-Amz-Signature=0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f failed\"}",
+        "all": "{\"message\":\"PUT https:\\/\\/b.s3.fr-par.scw.cloud\\/k?partNumber=1&X-Amz-Signature=[redacted:aws_presigned] failed\"}",
+        "credentials": "{\"message\":\"PUT https:\\/\\/b.s3.fr-par.scw.cloud\\/k?partNumber=1&X-Amz-Signature=[redacted:aws_presigned] failed\"}"
+    },
+    {
+        "in": "https://b.s3.fr-par.scw.cloud/k?partNumber=1&X-Amz-Signature%3D0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+        "all": "https://b.s3.fr-par.scw.cloud/k?partNumber=1&X-Amz-Signature%3D[redacted:aws_presigned]",
+        "credentials": "https://b.s3.fr-par.scw.cloud/k?partNumber=1&X-Amz-Signature%3D[redacted:aws_presigned]"
+    },
+    {
+        "in": "https://b.s3.fr-par.scw.cloud/k?partNumber=1&x-amz-signature=0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+        "all": "https://b.s3.fr-par.scw.cloud/k?partNumber=1&x-amz-signature=[redacted:aws_presigned]",
+        "credentials": "https://b.s3.fr-par.scw.cloud/k?partNumber=1&x-amz-signature=[redacted:aws_presigned]"
+    },
+    {
+        "in": "https://b.s3.fr-par.scw.cloud/k?partNumber=1&X-AMZ-SIGNATURE=0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+        "all": "https://b.s3.fr-par.scw.cloud/k?partNumber=1&X-AMZ-SIGNATURE=[redacted:aws_presigned]",
+        "credentials": "https://b.s3.fr-par.scw.cloud/k?partNumber=1&X-AMZ-SIGNATURE=[redacted:aws_presigned]"
+    },
+    {
+        "in": "aws_secret_access_key=wJalrXUtnF/0612345678/bPxRfiCYEXAMPLEKEY",
+        "all": "aws_secret_access_key=[redacted:aws_secret]",
+        "credentials": "aws_secret_access_key=[redacted:aws_secret]"
+    },
+    {
+        "in": "AKIAIOSFODNN7EXAMPLE of jean.dupont.the.administrator.of.the.whole.account@a.very.long.company.name.example.com is wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+        "all": "[redacted:aws] of [redacted:email] is [redacted:aws_secret]",
+        "credentials": "[redacted:aws] of jean.dupont.the.administrator.of.the.whole.account@a.very.long.company.name.example.com is wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
+    },
+    {
+        "in": "sha256=abababababababababababababababababababababababababababababababab checksum cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+        "all": "sha256=abababababababababababababababababababababababababababababababab checksum cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+        "credentials": "sha256=abababababababababababababababababababababababababababababababab checksum cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"
+    }
+]
