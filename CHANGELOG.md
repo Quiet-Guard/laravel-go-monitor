@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.1.2
+
+- Masks a cookie header to its end in a log field when the name of a cookie holds brackets.
+- Masks the whole value of an option that holds a quote when nothing quotes the command line.
+- Masks a number that follows a secret option in a field that lists arguments.
+
 ## v0.1.1
 
 - Masks the secret options of a command line in a message, such as `--password=x`, and in a field that lists its arguments.

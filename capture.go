@@ -666,6 +666,8 @@ func (a *attributes) flatten(key string, decoder *json.Decoder) bool {
 	if !nested {
 		if text, ok := token.(string); ok {
 			token = a.argument(text)
+		} else if a.option {
+			token, a.option = scrubbed, false
 		}
 		a.set(key, token)
 

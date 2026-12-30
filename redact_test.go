@@ -147,6 +147,9 @@ func TestAMessageLosesWhatItsAddressesAndOptionsName(t *testing.T) {
 		"run \"curl '--password=it'\\\\''s me' -v\": exit":                                    "run \"curl '--password=[scrubbed]' -v\": exit",
 		"run \"curl '--password=it'\\\"'\\\"'s me' -v\": exit":                                "run \"curl '--password=[scrubbed]' -v\": exit",
 		"run --tokens=[\"a\",\"b\"] x":                                                        "run --tokens=[scrubbed] x",
+		"curl --password=x7\"}kQ9 -v":                                                         "curl --password=[scrubbed]",
+		"curl --password=ab',cd' -v":                                                          "curl --password=[scrubbed] -v",
+		"sh -c 'x --password=ab': exit":                                                       "sh -c 'x --password=[scrubbed]': exit",
 		"run --token=a\"b c\"d x":                                                             "run --token=[scrubbed] x",
 		"https://a.test/reset/" + reset + "_SECRET.json;" + reset:                             "https://a.test/reset/[scrubbed];[scrubbed]",
 		"https://a.test/cb?filter%5Btoken%5D=abc&x=1":                                         "https://a.test/cb?filter%5Btoken%5D=[scrubbed]&x=1",
@@ -179,6 +182,10 @@ func TestAFieldLosesWhatItsTextNames(t *testing.T) {
 		"Authorization: AKIAIOSFODNN7EXAMPLE SECRET": "Authorization: [scrubbed]",
 		"cookies: [\"a\", \"b\"], page: 2":           "cookies: [scrubbed], page: 2",
 		"--token => abc, page":                       "--token => [scrubbed], page",
+		"Cookie: filters[a]=1; session=SECRET":       "Cookie: [scrubbed]",
+		"Cookie: a[b]; session=SECRET":               "Cookie: [scrubbed]",
+		"Request { cookie: Some(\"a\"), page: 2 }":   "Request { cookie: [scrubbed], page: 2 }",
+		"map[Cookie:[a=1; b=2] Host:[x]]":            "map[Cookie:[scrubbed] Host:[x]]",
 		"HTTP_AUTHORIZATION: Token abc":              "HTTP_AUTHORIZATION: [scrubbed]",
 		"X-Auth-Token: Token abc":                    "X-Auth-Token: [scrubbed]",
 		"x user[password]=hunter2 y":                 "x user[password]=[scrubbed] y",
@@ -222,6 +229,14 @@ func TestTheArgumentsOfACommandLoseTheirSecrets(t *testing.T) {
 		"args.4": "--token=[scrubbed]", "args.5": "-v", "args.6": "--secret", "args.7": "[scrubbed]", "args.8": "ok",
 	}
 	if !reflect.DeepEqual(a.into, want) {
+		t.Errorf("got %v", a.into)
+	}
+}
+
+func TestANumberAfterASecretOptionIsMasked(t *testing.T) {
+	a := &attributes{r: &reporter{hidePaths: strings.NewReplacer()}, into: map[string]any{}, left: maxFields}
+	a.add("args", slog.AnyValue([]any{"--token", 1234, 5678}))
+	if a.into["args.1"] != scrubbed || a.into["args.2"] == scrubbed {
 		t.Errorf("got %v", a.into)
 	}
 }

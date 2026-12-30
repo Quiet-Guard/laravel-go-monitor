@@ -666,6 +666,9 @@ func scrubOptions(s string) string {
 		return s // so none of its names is
 	}
 
+	// A quote that nothing opened before the option closes no line.
+	single, double := strings.IndexByte(s, '\''), strings.IndexByte(s, '"')
+
 	return maskAfter(s, option, func(m []int, after string) int {
 		if !sensitive(s[m[2]:m[3]]) {
 			return 0
@@ -680,7 +683,7 @@ func scrubOptions(s string) string {
 			return quotedEnd(after, s[m[0]-1])
 		}
 
-		return wordEnd(after)
+		return wordEnd(after, single >= 0 && single < m[0], double >= 0 && double < m[0])
 	})
 }
 
@@ -705,9 +708,12 @@ func quotedEnd(s string, quote byte) int {
 }
 
 // wordEnd returns where the word of a command line that starts s ends. The
-// line may be quoted itself, or be a list written as JSON.
-func wordEnd(s string) int {
-	var opened [3]bool // the quotes of the word itself, which don't close the line: ', ", and \"
+// line may be quoted itself, after a single or a double quote, or be a list
+// written as JSON.
+func wordEnd(s string, single, double bool) int {
+	// The quotes that don't close the line, such as the word's own: ', ", and \".
+	opened := [3]bool{!single, !double, !double}
+	own := false // whether the word has a single quote of its own
 	first := strings.TrimLeft(s, `\`)
 	isQuoted := first != "" && (first[0] == '"' || first[0] == '\'')
 	for at := 0; at < len(s); {
@@ -727,14 +733,14 @@ func wordEnd(s string) int {
 			if at > 0 && !opened[kind] && endsWord(s[quote+1:]) {
 				return at // it closes the quoted line
 			}
-			opened[kind] = true
+			opened[kind], own = true, own || kind == 0
 			if at = closingQuote(s, quote, slashes) + 1; at >= len(s) {
 				return len(s)
 			}
 			if isQuoted && endsWord(s[at:]) {
 				return at
 			}
-		case s[quote] == '\'' && opened[0]:
+		case s[quote] == '\'' && own:
 			at = quote + 1 // the \' of 'it'\''s me', escaped once more in a quoted line
 		case slashes > 0:
 			at = quote + slashes%2
@@ -784,8 +790,10 @@ func scrubPairs(s string) string {
 		// The bracket of a mask holds no list.
 		if open := opening.FindString(after); open != "" && !strings.HasPrefix(after[len(open)-1:], "[redacted:") {
 			end := closing(after, len(open))
-
-			return end + lengthTo(after[end:], " \t\r\n&,;)}]\"'")
+			// A cookie may have brackets in its name: filters[a]=1; session=x.
+			if !headerLine(name, after) || end == len(after) || strings.IndexByte(" \t\r\n,)}]", after[end]) >= 0 {
+				return end + lengthTo(after[end:], " \t\r\n&,;)}]\"'")
+			}
 		}
 		if headerLine(name, after) {
 			return lengthTo(after, "\n")
