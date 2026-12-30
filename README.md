@@ -96,7 +96,7 @@ task is marked as failed when Quiet Guard can't be reached.
 Run this command at each deployment, with the binary that you deploy:
 
 ```shell
-laravel monitor:dependencies
+./app monitor:dependencies
 ```
 
 It sends the name and version of each module compiled in the binary, and the version of Go. Quiet Guard compares them every day with the

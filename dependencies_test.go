@@ -111,6 +111,22 @@ func TestInventory(t *testing.T) {
 	}
 }
 
+func TestThePatternOfARepositoryNamesItsModuleWithAndWithoutGit(t *testing.T) {
+	for _, variable := range []string{"MONITOR_PRIVATE_MODULES", "GOPRIVATE"} {
+		_, r := newApp(t, newServer(t, nil), variable, "https://git.corp.example/shop.git, /")
+		for name, want := range map[string]bool{
+			"git.corp.example/shop.git":         true,
+			"git.corp.example/shop.git/billing": true,
+			"git.corp.example/shop/v2":          true,
+			"git.corp.example/other":            false,
+		} {
+			if matches(r.private, name) != want {
+				t.Errorf("%s: %v matches %s: %v", variable, r.private, name, !want)
+			}
+		}
+	}
+}
+
 func TestTheDependenciesCommandSaysWhatWentWrong(t *testing.T) {
 	for _, c := range []struct {
 		vars   []string

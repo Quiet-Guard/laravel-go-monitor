@@ -145,8 +145,13 @@ func readSettings(env *config.Env, cfg *config.Config) settings {
 	// The address of a repository is a likely mistake, and it would match nothing.
 	for _, pattern := range append(env.List("MONITOR_PRIVATE_MODULES"), env.List("GOPRIVATE")...) {
 		pattern = strings.TrimPrefix(strings.TrimPrefix(pattern, "https://"), "http://")
-		if pattern = strings.TrimSuffix(strings.Trim(pattern, "/"), ".git"); pattern != "" {
-			s.private = append(s.private, pattern)
+		if pattern = strings.Trim(pattern, "/"); pattern == "" {
+			continue
+		}
+		s.private = append(s.private, pattern)
+		// The path of a module may end in .git too, so the pattern counts both ways.
+		if short, found := strings.CutSuffix(pattern, ".git"); found {
+			s.private = append(s.private, short)
 		}
 	}
 	if len(s.environments) == 0 {
