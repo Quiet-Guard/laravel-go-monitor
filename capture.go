@@ -570,6 +570,8 @@ type attributes struct {
 	r    *reporter
 	into map[string]any
 	left int
+
+	option bool // the last text read is a secret option, and the next one its value
 }
 
 func (a *attributes) full() bool { return len(a.into) >= maxAttrs || a.left <= 0 }
@@ -662,6 +664,9 @@ func (a *attributes) flatten(key string, decoder *json.Decoder) bool {
 	}
 	open, nested := token.(json.Delim)
 	if !nested {
+		if text, ok := token.(string); ok {
+			token = a.argument(text)
+		}
 		a.set(key, token)
 
 		return true
@@ -679,6 +684,27 @@ func (a *attributes) flatten(key string, decoder *json.Decoder) bool {
 	_, err = decoder.Token()
 
 	return err == nil
+}
+
+// cardNumber leaves out the times in milliseconds, microseconds, and
+// nanoseconds: one in ten passes Luhn too.
+var cardNumber = regexp.MustCompile(`^(?:[2-6][0-9]{13,15}|1[0-9]{14})$`)
+
+// argument masks the secret options of a command logged as the list of its
+// arguments, each of which is read alone.
+func (a *attributes) argument(s string) string {
+	isValue := a.option && !strings.HasPrefix(s, "--")
+	name, _, assigned := strings.Cut(s, "=")
+	secret := strings.HasPrefix(name, "-") && !strings.ContainsAny(name, " \t\r\n") && sensitive(name)
+	a.option = secret && !assigned && !isValue
+	switch {
+	case isValue:
+		return scrubbed
+	case secret && assigned:
+		return name + "=" + scrubbed
+	}
+
+	return s
 }
 
 func (a *attributes) set(key string, value any) {
@@ -701,6 +727,11 @@ func (a *attributes) set(key string, value any) {
 	case float64:
 		if math.IsNaN(v) || math.IsInf(v, 0) {
 			value = strconv.FormatFloat(v, 'g', -1, 64)
+		}
+	}
+	if _, isText := value.(string); !isText {
+		if written, _ := json.Marshal(value); cardNumber.Match(written) && luhn(string(written)) {
+			value = mask("card")
 		}
 	}
 	if sensitive(key) {

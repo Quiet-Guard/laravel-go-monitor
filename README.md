@@ -97,9 +97,11 @@ task is marked as failed when Quiet Guard can't be reached.
   tokens, Laravel application keys, Quiet Guard keys, passwords in addresses, e-mail addresses, IBAN, French social
   security numbers, card numbers, and French phone numbers. They are replaced by `[redacted:email]` and the like in messages and
   log values, before anything is queued.
-- Log fields, and parameters of addresses found in a text, whose name says that they are sensitive, such as `password` or `api_key`:
-  their value becomes `[scrubbed]`. A field that holds JSON or a form as text is read the same way, and JSON that can't be read
-  but names such a field is replaced whole.
+- Log fields, parameters of addresses, and options of command lines (`--password=x`, `--token x`) found in a text, whose name says that
+  they are sensitive, such as `password` or `api_key`: their value becomes `[scrubbed]`, also in an address written inside another one.
+  The text of a log field is read for such names too, as JSON, a form, a header, or `password: x`, and JSON that can't be read but names
+  such a field is replaced whole. The message of an error or of a line isn't: `password: x` in it is sent.
+- The parts of the path of an `http` or `https` address that hold a token of 40 characters or more, such as the one of a reset link.
 - The arguments of a scheduled command or program. Laravel names a task after its command line, so a name of several words is sent as
   its first word and a hash, such as `curl 9f2c41ab`. Give the task a name of one word to keep it readable: `.Name("backup")`.
   One message of Laravel still holds the whole name: the error about a task that is badly configured, such as an impossible time.

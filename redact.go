@@ -67,7 +67,25 @@ var (
 	escape     = regexp.MustCompile(`%[0-9A-Fa-f]{2}`)
 	digitRun   = regexp.MustCompile(`[0-9]+(?:[ \-][0-9]+)*`)
 	digitGroup = regexp.MustCompile(`[0-9]+`)
-	parameter  = regexp.MustCompile(`[?&#;]([A-Za-z0-9_.\-\[\]%]{1,64})=`)
+	// A parameter as written, then with the separators or the = encoded, as in
+	// an address inside another one.
+	parameter = regexp.MustCompile(`[?&#;]([A-Za-z0-9_.\-\[\]%]{1,64})(=)`)
+	encoded   = regexp.MustCompile(`(?:[?&#;]|%(?:25)*(?:3[Ff]|26|23|3[Bb]))([A-Za-z0-9_.\-\[\]%]{1,64}?)(=|%(?:25)*3[Dd])`)
+	nameStart = regexp.MustCompile(`^.*%(?:25)*(?:3[Ff]|26|23|3[Bb])`)
+	webPath   = regexp.MustCompile(`(?i)https?://[^\s/?#"'<>\\]+(/[^\s?#"'<>\\]*)`)
+	segment   = regexp.MustCompile(`[^/,;]+`)
+	innerMask = regexp.MustCompile(`\[redacted:(?:phone|card|nir)\]`)
+	tokenRun  = regexp.MustCompile(`[A-Za-z0-9_\-]{40,}`)
+	plainRun  = regexp.MustCompile(`[A-Za-z0-9]{40}`)
+	option    = regexp.MustCompile(`\B--?([A-Za-z0-9][A-Za-z0-9_.\-]*)(=|\\*['"]?\s+|\\*['"],\s*)`)
+	pair      = regexp.MustCompile(`([A-Za-z0-9_\-]+)\\*["'\]]?\s*(?::=|=>|={1,3}|:)\s*`)
+	pairValue = regexp.MustCompile(`^(?:(?i:bearer|basic|token)\s+)?(?:b?\\*"(?:[^"\\]|\\(?s:.)?)*(?:"|$)|'(?:[^'\\]|\\(?s:.)?)*'?|(?:\[redacted:[a-z_]+\]|[^\s&,;)}\]"'])+)`)
+	// How a shell writes an apostrophe in single quotes, in a line that may be
+	// quoted itself.
+	apostrophe = regexp.MustCompile(`^'(?:\\+''|\\*"'\\*"')`)
+	opening    = regexp.MustCompile(`^(?:[\w:<>]*[(\[]|[\w:<>]* ?\{)`)
+	assignment = regexp.MustCompile(`^(?::=|=>|={1,3}|:)\s`)
+	forwarded  = regexp.MustCompile(`^(?i:for|by|host|proto)=`)
 )
 
 // clean returns s as it may leave the machine: masked, without the paths of
@@ -80,7 +98,7 @@ func (r *reporter) clean(s string, limit int) (out string) {
 	}()
 	s = r.hidePaths.Replace(shorten(s, limit+slack))
 
-	return cut(scrubQuery(redact(s, true)), limit)
+	return cut(scrubOptions(scrubPaths(scrubQuery(redact(s, true)))), limit)
 }
 
 // cut returns the start of s, at most limit bytes that end on a whole
@@ -541,30 +559,282 @@ func sensitive(name string) bool {
 	})
 }
 
+// maskAfter masks what follows each name found, as far as length says, 0 to
+// leave it. A value left alone is read in its turn, since an address holds its
+// parameters, and a masked one once: a hostile text costs its length.
+func maskAfter(s string, names *regexp.Regexp, length func(m []int, after string) int) string {
+	var out strings.Builder
+	copied := 0
+	for _, m := range names.FindAllStringSubmatchIndex(s, -1) {
+		if m[1] < copied {
+			continue // inside a value already masked
+		}
+		if n := length(m, s[m[1]:]); n > 0 {
+			out.WriteString(s[copied:m[1]] + scrubbed)
+			copied = m[1] + n
+		}
+	}
+
+	return out.String() + s[copied:]
+}
+
+// lengthTo is where one of stops is in s, or all of s.
+func lengthTo(s, stops string) int {
+	if at := strings.IndexAny(s, stops); at >= 0 {
+		return at
+	}
+
+	return len(s)
+}
+
 // scrubQuery masks by name the parameters of the addresses in s: a Go HTTP
 // client writes the whole address, its query included, in its errors.
 func scrubQuery(s string) string {
-	t := &text{s: s}
-	var spans []span
-	end := 0
-	// A value may be an address with parameters of its own, so only a masked
-	// one is read to its end.
-	for _, m := range parameter.FindAllStringSubmatchIndex(s, -1) {
-		name, value := unescape(s[m[2]:m[3]]), m[1]
-		if m[0] < end || !sensitive(name) && !slices.Contains([]string{"hash", "_hash", "sig"}, strings.ToLower(name)) {
+	for _, names := range []*regexp.Regexp{parameter, encoded} {
+		s = maskAfter(s, names, func(m []int, after string) int {
+			name := s[m[2]:m[3]]
+			whole := strings.ToLower(unescape(name[len(nameStart.FindString(name)):]))
+			if !sensitive(unescape(name)) && !slices.Contains([]string{"hash", "_hash", "sig"}, whole) {
+				return 0
+			}
+
+			return parameterEnd(after, m[5]-m[4])
+		})
+	}
+
+	return s
+}
+
+// parameterEnd returns where the value of a parameter ends. When its = takes
+// sign bytes because it is encoded, an & encoded as many times or less ends it
+// too. One encoded more is part of it.
+func parameterEnd(s string, sign int) int {
+	for at := range len(s) {
+		if strings.IndexByte("& \t\n\f\r\"'<>#", s[at]) >= 0 {
+			return at
+		}
+		if s[at] != '%' || sign == 1 {
 			continue
 		}
-		end = len(s)
-		if stop := strings.IndexAny(s[value:], "& \t\n\f\r\"'<>#"); stop >= 0 {
-			end = value + stop
+		code := at + 1
+		for strings.HasPrefix(s[code:], "25") {
+			code += 2
 		}
-		if end > value {
-			spans = append(spans, span{value, end, scrubbed})
+		if code+2-at <= sign && (strings.HasPrefix(s[code:], "26") || strings.HasPrefix(s[code:], "23")) {
+			return at
 		}
 	}
-	t.replace(spans)
 
-	return t.s
+	return len(s)
+}
+
+// scrubPaths masks the parts of a web address's path that hold a token, as in
+// the link that resets a password.
+func scrubPaths(s string) string {
+	var out strings.Builder
+	at := 0
+	for _, m := range webPath.FindAllStringSubmatchIndex(s, -1) {
+		out.WriteString(s[at:m[2]] + segment.ReplaceAllStringFunc(s[m[2]:m[3]], func(part string) string {
+			if holdsToken(part) {
+				return scrubbed
+			}
+
+			return part
+		}))
+		at = m[3]
+	}
+
+	return out.String() + s[at:]
+}
+
+// holdsToken reports whether a part of a path has forty letters or digits in a
+// row, or forty characters of URL-safe Base64, which a title in small letters
+// is not. The digits of a token may have been masked as a phone number.
+func holdsToken(part string) bool {
+	part = innerMask.ReplaceAllString(part, strings.Repeat("0", 20))
+
+	return slices.ContainsFunc(tokenRun.FindAllString(part, -1), func(run string) bool {
+		return plainRun.MatchString(run) || strings.ContainsAny(run, "0123456789") &&
+			strings.ToLower(run) != run && strings.ToUpper(run) != run
+	})
+}
+
+// scrubOptions masks the secret options of a command line, which the error of
+// a program holds.
+func scrubOptions(s string) string {
+	if !sensitive(s) {
+		return s // so none of its names is
+	}
+
+	return maskAfter(s, option, func(m []int, after string) int {
+		if !sensitive(s[m[2]:m[3]]) {
+			return 0
+		}
+		if s[m[4]:m[5]] != "=" {
+			// --no-password --token x: the first has no value. That of
+			// --token => x is left to scrubPairs.
+			if strings.HasPrefix(strings.TrimLeft(after, `\'"`), "--") || assignment.MatchString(after) {
+				return 0
+			}
+		} else if m[0] > 0 && (s[m[0]-1] == '"' || s[m[0]-1] == '\'') {
+			return quotedEnd(after, s[m[0]-1])
+		}
+
+		return wordEnd(after)
+	})
+}
+
+// quotedEnd returns where the quote that closes an option quoted whole is, as
+// in "--password=two words".
+func quotedEnd(s string, quote byte) int {
+	for at := 0; at < len(s); at++ {
+		if s[at] != quote || at > 0 && s[at-1] == '\\' {
+			continue
+		}
+		size := 0
+		if quote == '\'' {
+			size = len(apostrophe.FindString(s[at:]))
+		}
+		if size == 0 {
+			return at
+		}
+		at += size - 1
+	}
+
+	return len(s)
+}
+
+// wordEnd returns where the word of a command line that starts s ends. The
+// line may be quoted itself, or be a list written as JSON.
+func wordEnd(s string) int {
+	var opened [3]bool // the quotes of the word itself, which don't close the line: ', ", and \"
+	first := strings.TrimLeft(s, `\`)
+	isQuoted := first != "" && (first[0] == '"' || first[0] == '\'')
+	for at := 0; at < len(s); {
+		quote := at
+		for quote < len(s) && s[quote] == '\\' {
+			quote++
+		}
+		if quote == len(s) {
+			return quote
+		}
+		slashes, kind := quote-at, 0
+		if s[quote] == '"' {
+			kind = min(1+slashes, 2)
+		}
+		switch {
+		case s[quote] == '"' || slashes == 0 && s[quote] == '\'':
+			if at > 0 && !opened[kind] && endsWord(s[quote+1:]) {
+				return at // it closes the quoted line
+			}
+			opened[kind] = true
+			if at = closingQuote(s, quote, slashes) + 1; at >= len(s) {
+				return len(s)
+			}
+			if isQuoted && endsWord(s[at:]) {
+				return at
+			}
+		case s[quote] == '\'' && opened[0]:
+			at = quote + 1 // the \' of 'it'\''s me', escaped once more in a quoted line
+		case slashes > 0:
+			at = quote + slashes%2
+		case strings.IndexByte(" \t\n\f\r", s[at]) >= 0:
+			return at
+		default:
+			at++
+		}
+	}
+
+	return len(s)
+}
+
+// closingQuote returns where the quote opened at open, after so many slashes,
+// is closed, or the end of s. One after more slashes is inside.
+func closingQuote(s string, open, slashes int) int {
+	run := 0
+	for at := open + 1; at < len(s); at++ {
+		if s[at] == s[open] && (s[open] == '\'' || slashes == 0 && run%2 == 0 || slashes > 0 && run <= slashes) {
+			return at
+		}
+		if run++; s[at] != '\\' {
+			run = 0
+		}
+	}
+
+	return len(s)
+}
+
+// endsWord reports whether what follows a quote shows that a word ends there.
+func endsWord(s string) bool {
+	return s == "" || strings.IndexByte(" \t\n\f\r,;)]}`", s[0]) >= 0 || s[0] == ':' && (len(s) == 1 || s[1] == ' ')
+}
+
+// scrubPairs masks the values that a text gives to sensitive names: a query
+// string, JSON inside a sentence, a header, or a struct printed with %+v.
+func scrubPairs(s string) string {
+	if !sensitive(s) {
+		return s
+	}
+
+	return maskAfter(s, pair, func(m []int, after string) int {
+		name := s[m[2]:m[3]]
+		if !sensitive(name) {
+			return 0
+		}
+		// The bracket of a mask holds no list.
+		if open := opening.FindString(after); open != "" && !strings.HasPrefix(after[len(open)-1:], "[redacted:") {
+			end := closing(after, len(open))
+
+			return end + lengthTo(after[end:], " \t\r\n&,;)}]\"'")
+		}
+		if headerLine(name, after) {
+			return lengthTo(after, "\n")
+		}
+
+		return len(pairValue.FindString(after))
+	})
+}
+
+// headerLine reports whether a header is written with its value, made of
+// several words up to the end of the line: Bearer x, a=b; c=d.
+func headerLine(name, value string) bool {
+	if value == "" || strings.IndexByte("\"'\\", value[0]) >= 0 {
+		return false
+	}
+	name = strings.ReplaceAll(strings.ToLower(name), "_", "-")
+	if name == "forwarded" { // also what a counter is called
+		return forwarded.MatchString(value)
+	}
+	if strings.HasSuffix(name, "authorization") || name == "cookie" || name == "set-cookie" {
+		return true
+	}
+
+	return strings.HasPrefix(name, "x-forwarded-")
+}
+
+// closing returns where the bracket that opens just before from is closed, or
+// the end of a text that was cut. A bracket in a string doesn't count.
+func closing(s string, from int) int {
+	open := s[from-1]
+	closed := map[byte]byte{'(': ')', '[': ']', '{': '}'}[open]
+	depth, quoted := 1, false
+	for at := from; at < len(s); at++ {
+		switch c := s[at]; {
+		case quoted && c == '\\':
+			at++
+		case c == '"':
+			quoted = !quoted
+		case quoted:
+		case c == open:
+			depth++
+		case c == closed:
+			if depth--; depth == 0 {
+				return at + 1
+			}
+		}
+	}
+
+	return len(s)
 }
 
 var (
@@ -573,10 +843,11 @@ var (
 )
 
 // maskNames masks by name the values of a JSON object or list written as text,
-// as Scrubber does. Any other text comes back as it is.
+// as Scrubber does, and those of any other text as scrubPairs does. The shapes
+// go first: the name of a private key would only hide its first word.
 func maskNames(s string) string {
 	if start := strings.TrimLeft(s, " \t\r\n"); start == "" || start[0] != '{' && start[0] != '[' {
-		return s
+		return scrubPairs(scrubOptions(redact(s, true)))
 	}
 
 	var value any
@@ -611,7 +882,7 @@ func maskNames(s string) string {
 		}
 	}
 
-	return s
+	return scrubPairs(scrubOptions(redact(s, true)))
 }
 
 func maskValue(value any) (masked any, changed bool) {
