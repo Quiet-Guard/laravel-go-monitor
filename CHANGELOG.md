@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.2.0 (unreleased)
+## v0.2.0
 
 - Adds `monitor:dependencies`, which sends the modules of the binary to look for known vulnerabilities. The Quiet Guard
   server must be up to date first: an older one takes the modules for Composer packages.
