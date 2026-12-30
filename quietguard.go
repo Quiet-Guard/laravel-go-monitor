@@ -1,5 +1,5 @@
-// Package quietguard reports the errors, logs, and heartbeats of a Laravel
-// application for Go to Quiet Guard. List it in bootstrap/app.go:
+// Package quietguard reports the errors, logs, heartbeats, and modules of a
+// Laravel application for Go to Quiet Guard. List it in bootstrap/app.go:
 //
 //	Packages: []laravel.Package{quietguard.New()},
 //
@@ -47,7 +47,7 @@ func (m *Monitor) Register(app *laravel.Registrar) error {
 	m.r = r
 
 	app.Services(m)
-	app.Commands(&testCommand{r})
+	app.Commands(&testCommand{r}, &dependenciesCommand{r})
 	if !r.active() {
 		return nil
 	}
@@ -124,6 +124,7 @@ type settings struct {
 	dedupe       time.Duration
 	logs         bool
 	logLevel     slog.Level
+	private      []string // patterns of modules never sent
 }
 
 // readSettings reads each value with Lookup and parses it here: the typed
@@ -140,6 +141,13 @@ func readSettings(env *config.Env, cfg *config.Config) settings {
 		dedupe:       time.Duration(number(env.String("MONITOR_DEDUPE_SECONDS"), 0, 86400, 60)) * time.Second,
 		logs:         flag(env.String("MONITOR_LOGS_ENABLED"), false),
 		logLevel:     slog.LevelWarn,
+	}
+	// The address of a repository is a likely mistake, and it would match nothing.
+	for _, pattern := range append(env.List("MONITOR_PRIVATE_MODULES"), env.List("GOPRIVATE")...) {
+		pattern = strings.TrimPrefix(strings.TrimPrefix(pattern, "https://"), "http://")
+		if pattern = strings.TrimSuffix(strings.Trim(pattern, "/"), ".git"); pattern != "" {
+			s.private = append(s.private, pattern)
+		}
 	}
 	if len(s.environments) == 0 {
 		s.environments = []string{"production", "staging"}

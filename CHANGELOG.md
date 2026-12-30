@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.2.0
+
+- Adds `monitor:dependencies`, which sends the modules of the binary to look for known vulnerabilities. The Quiet Guard
+  server must be up to date first: an older one takes the modules for Composer packages.
+- Adds `MONITOR_PRIVATE_MODULES`, the modules that this command never sends. It reads `GOPRIVATE` too.
+
 ## v0.1.2
 
 - Masks a cookie header to its end in a log field when the name of a cookie holds brackets.

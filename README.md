@@ -1,6 +1,6 @@
 # Quiet Guard for Laravel Go
 
-Reports the errors, logs, and heartbeats of a [Laravel for Go](https://go.laravel.com) application to
+Reports the errors, logs, heartbeats, and vulnerable modules of a [Laravel for Go](https://go.laravel.com) application to
 [Quiet Guard](https://quietguard.dev), or to a Quiet Guard server of your own.
 
 Laravel for Go is in beta. This package is built and tested against `go.laravel.com` v0.7.0, and needs
@@ -54,6 +54,7 @@ status when the exception was not accepted. It sends even when the current envir
 | `MONITOR_DEDUPE_SECONDS` | `60` | The same error is sent once per window. `0` sends every one. |
 | `MONITOR_LOGS_ENABLED` | `false` | Also send log lines. |
 | `MONITOR_LOG_LEVEL` | `warning` | The lowest level sent: `debug`, `info`, `warning`, or `error`. |
+| `MONITOR_PRIVATE_MODULES` | none | The modules that `monitor:dependencies` never sends, in the form of `GOPRIVATE`, separated by commas. |
 
 A value that can't be read takes its default. No setting of this package can stop your application from
 starting. When the package is off, nothing is sent and nothing is kept in memory.
@@ -90,8 +91,36 @@ s.Call("nightly-report", func(ctx context.Context) error {
 `Heartbeat` waits for the answer, at most `MONITOR_TIMEOUT` seconds. If you return its error instead of ignoring it, the
 task is marked as failed when Quiet Guard can't be reached.
 
+## Vulnerable modules
+
+Run this command at each deployment, with the binary that you deploy:
+
+```shell
+laravel monitor:dependencies
+```
+
+It sends the name and version of each module compiled in the binary, and the version of Go. Quiet Guard compares them every day with the
+advisories of [OSV.dev](https://osv.dev), which gathers the Go vulnerability database and GitHub's, and alerts you when one
+matches. The list comes from the binary itself, so there is no `go.sum` to deploy, and `-trimpath` or `-ldflags='-s -w'` don't remove it. The
+command runs in any environment, and exits with a non-zero status when the list was not accepted.
+
+**Private modules.** Quiet Guard gives the names and versions it receives to OSV.dev, a service run by Google. Name the modules that must stay
+inside:
+
+```ini
+MONITOR_PRIVATE_MODULES=github.com/acme,*.corp.example.com
+```
+
+The patterns are those of `GOPRIVATE`: each one covers what is under it, and `*` stands for one part of the path. The case doesn't
+count. The value of `GOPRIVATE` is read too when the environment of the application holds it, which is rarely so on a server. A module is
+left out before the request is built, and the command says how many were. When a pattern can't be read, nothing is sent.
+
+Never sent: your application's own module, and a module replaced by a directory. A module replaced by another one is sent under the name
+of the other one, unless either of them is private.
+
 ## What never leaves your server
 
+- The names and versions of the modules that `MONITOR_PRIVATE_MODULES` or `GOPRIVATE` names.
 - The full address, the query, the headers, the body, the user, and the IP address of a request.
 - Values with the shape of a secret or of personal data: private keys, JWT, Stripe, AWS, GitHub, GitLab and Slack
   tokens, Laravel application keys, Quiet Guard keys, passwords in addresses, e-mail addresses, IBAN, French social
@@ -126,6 +155,8 @@ nor a double quote, such as base64, loses everything.
 
 ## Known limits
 
+- An advisory says that a module in your binary holds a flaw, not that your code calls it. `govulncheck` answers that second question.
+- A development version of Go or a release candidate is not compared.
 - Repeats of an error are counted and sent with the next report of the same error. Those still held back when the process stops
   are lost, and so is what is still queued during a pause.
 - In a command that ends at once, a log line written without the command's context, such as with `slog.Warn` instead of
