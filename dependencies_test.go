@@ -59,6 +59,7 @@ func TestAPrivateModuleNeverLeavesTheApplication(t *testing.T) {
 		{"MONITOR_PRIVATE_MODULES", "github.com/redis", "github.com/redis/", "github.com/rs/cors"},
 		{"MONITOR_PRIVATE_MODULES", "github.com/redis/*, *.opentelemetry.io", "opentelemetry.io", "github.com/rs/cors"},
 		{"MONITOR_PRIVATE_MODULES", "https://github.com/Redis/go-redis.git/", "github.com/redis/", "github.com/rs/cors"},
+		{"MONITOR_PRIVATE_MODULES", "\"github.com/redis\"", "github.com/redis/", "github.com/rs/cors"},
 		{"GOPRIVATE", "github.com/redis/*", "github.com/redis/", "github.com/rs/cors"},
 	} {
 		t.Run(c.variable+"="+c.patterns, func(t *testing.T) {
@@ -139,10 +140,6 @@ func TestTheDependenciesCommandSaysWhatWentWrong(t *testing.T) {
 		{[]string{"MONITOR_ENABLED", "off"}, nil, 0, "disabled", 0},
 		{[]string{"MONITOR_KEY", ""}, nil, 1, "MONITOR_KEY is empty", 0},
 		{[]string{"MONITOR_URL", "nowhere"}, nil, 1, "MONITOR_URL", 0},
-		{[]string{"MONITOR_PRIVATE_MODULES", "github.com/[acme"}, nil, 1, "Nothing sent: MONITOR_PRIVATE_MODULES or GOPRIVATE", 0},
-		{[]string{"MONITOR_PRIVATE_MODULES", "github.com/acme/..."}, nil, 1, "can't be read: github.com/acme/...", 0},
-		{[]string{"MONITOR_PRIVATE_MODULES", "github.com/acme github.com/other"}, nil, 1, "can't be read: github.com/acme github.com/other", 0},
-		{[]string{"GOPRIVATE", "git@github.com:acme/shop"}, nil, 1, "can't be read: git@github.com:acme/shop", 0},
 		{nil, status(401), 1, "refused (401)", 1},
 		{nil, func(w http.ResponseWriter, _ *http.Request) {
 			w.WriteHeader(402)
@@ -158,6 +155,25 @@ func TestTheDependenciesCommandSaysWhatWentWrong(t *testing.T) {
 		}
 		if n := len(s.to("/dependencies")); n != c.calls {
 			t.Errorf("%v sent %d requests", c.vars, n)
+		}
+	}
+}
+
+func TestAPatternThatKeepsNothingSendsNothingAndIsNotShown(t *testing.T) {
+	for _, pattern := range []string{
+		"github.com/[acme", "github.com/[a/b]", "github.com/acme/...", "github.com/acme...", "github.com/a...b/shop",
+		"github.com/acme github.com/other", "github.com//acme", "github.com/acme;github.com/other", "github.com/acme/shop@v1.2.0",
+		"git@github.com:acme/shop", "https://s3cr3t@github.com/acme", "https://ci:s3cr3t@github.com/acme", "github.com/\"acme\"",
+	} {
+		s := newServer(t, nil)
+		client, _ := newApp(t, s, "MONITOR_PRIVATE_MODULES", pattern)
+		result := client.Command("monitor:dependencies")
+		result.AssertExitCode(1)
+		if output := result.Stdout + result.Stderr; !strings.Contains(output, "Nothing sent") || strings.Contains(output, "s3cr3t") {
+			t.Errorf("%s says %q", pattern, output)
+		}
+		if n := len(s.to("/dependencies")); n != 0 {
+			t.Errorf("%s sent %d requests", pattern, n)
 		}
 	}
 }

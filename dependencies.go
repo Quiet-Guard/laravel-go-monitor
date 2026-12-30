@@ -43,9 +43,9 @@ func (d *dependenciesCommand) Run(ctx context.Context, c *console.Console) error
 	}
 	// A pattern that can't be read would let out the modules it is meant to keep.
 	for _, pattern := range r.private {
-		// Nor does one with a space, a colon or Go's "..." ever match a module.
-		if _, err := path.Match(pattern, ""); err != nil || strings.ContainsAny(pattern, " \t:") || strings.Contains(pattern, "...") {
-			return failed("Nothing sent: MONITOR_PRIVATE_MODULES or GOPRIVATE holds a pattern that can't be read: " + pattern)
+		// It isn't shown: an address copied whole may hold a token.
+		if !readable(pattern) {
+			return failed("Nothing sent: MONITOR_PRIVATE_MODULES or GOPRIVATE holds a pattern that can't be read. Write module paths separated by commas, such as github.com/acme,*.corp.example.com.")
 		}
 	}
 
@@ -106,6 +106,22 @@ func inventory(info *debug.BuildInfo, private []string) (modules []module, kept 
 	}
 
 	return modules, kept
+}
+
+// patternPart is one part of a pattern: what a module path may hold, and the
+// signs of path.Match.
+var patternPart = regexp.MustCompile(`^[A-Za-z0-9._~*?\[\]^\\-]*[A-Za-z0-9_~*?\[\]^\\-]$`)
+
+// readable reports whether a pattern can name a module at all. One that can't,
+// such as github.com/acme/... or git@github.com:acme/shop, would keep nothing.
+func readable(pattern string) bool {
+	for _, part := range strings.Split(pattern, "/") {
+		if _, err := path.Match(part, ""); err != nil || !patternPart.MatchString(part) || strings.Contains(part, "...") {
+			return false
+		}
+	}
+
+	return true
 }
 
 // matches reports whether one of the patterns names name or what it is under,
