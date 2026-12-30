@@ -140,6 +140,9 @@ func TestTheDependenciesCommandSaysWhatWentWrong(t *testing.T) {
 		{[]string{"MONITOR_KEY", ""}, nil, 1, "MONITOR_KEY is empty", 0},
 		{[]string{"MONITOR_URL", "nowhere"}, nil, 1, "MONITOR_URL", 0},
 		{[]string{"MONITOR_PRIVATE_MODULES", "github.com/[acme"}, nil, 1, "Nothing sent: MONITOR_PRIVATE_MODULES or GOPRIVATE", 0},
+		{[]string{"MONITOR_PRIVATE_MODULES", "github.com/acme/..."}, nil, 1, "can't be read: github.com/acme/...", 0},
+		{[]string{"MONITOR_PRIVATE_MODULES", "github.com/acme github.com/other"}, nil, 1, "can't be read: github.com/acme github.com/other", 0},
+		{[]string{"GOPRIVATE", "git@github.com:acme/shop"}, nil, 1, "can't be read: git@github.com:acme/shop", 0},
 		{nil, status(401), 1, "refused (401)", 1},
 		{nil, func(w http.ResponseWriter, _ *http.Request) {
 			w.WriteHeader(402)

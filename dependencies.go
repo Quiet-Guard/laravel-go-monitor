@@ -43,7 +43,8 @@ func (d *dependenciesCommand) Run(ctx context.Context, c *console.Console) error
 	}
 	// A pattern that can't be read would let out the modules it is meant to keep.
 	for _, pattern := range r.private {
-		if _, err := path.Match(pattern, ""); err != nil {
+		// Nor does one with a space, a colon or Go's "..." ever match a module.
+		if _, err := path.Match(pattern, ""); err != nil || strings.ContainsAny(pattern, " \t:") || strings.Contains(pattern, "...") {
 			return failed("Nothing sent: MONITOR_PRIVATE_MODULES or GOPRIVATE holds a pattern that can't be read: " + pattern)
 		}
 	}
